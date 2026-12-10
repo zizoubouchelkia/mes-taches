@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+
+class BibliothequePage extends StatelessWidget {
+  const BibliothequePage({super.key});
+
+  static const livres = [
+    {
+      'titre': 'Le Petit Prince',
+      'auteur': 'Antoine de Saint-Exupéry',
+      'statut': 'En cours',
+    },
+    {
+      'titre': 'Le Fils du pauvre',
+      'auteur': 'Mouloud Feraoun',
+      'statut': 'À lire',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F5EE),
+      appBar: AppBar(
+        title: const Text('Ma bibliothèque'),
+        backgroundColor: const Color(0xFF23344B),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: livres.length,
+        itemBuilder: (context, index) {
+          final livre = livres[index];
+
+          return Card(
+            child: ListTile(
+              leading: const Icon(Icons.menu_book),
+              title: Text(livre['titre']!),
+              subtitle: Text(livre['auteur']!),
+              trailing: Text(livre['statut']!),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
