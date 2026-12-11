@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ajouter_livre_page.dart';
 
 class BibliothequePage extends StatelessWidget {
   const BibliothequePage({super.key});
@@ -26,7 +27,7 @@ class BibliothequePage extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
         itemCount: livres.length,
         itemBuilder: (context, index) {
           final livre = livres[index];
@@ -37,6 +38,20 @@ class BibliothequePage extends StatelessWidget {
               title: Text(livre['titre']!),
               subtitle: Text(livre['auteur']!),
               trailing: Text(livre['statut']!),
+            ),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFF23344B),
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Ajouter un livre'),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const AjouterLivrePage(),
             ),
           );
         },
