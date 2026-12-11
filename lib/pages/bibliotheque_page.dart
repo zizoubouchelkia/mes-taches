@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
-import 'ajouter_livre_page.dart';
 import 'fiche_livre_page.dart';
+import 'formulaire_livre_page.dart';
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
@@ -29,7 +29,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
     final nouveauLivre = await Navigator.push<Livre>(
       context,
       MaterialPageRoute<Livre>(
-        builder: (context) => const AjouterLivrePage(),
+        builder: (context) => const FormulaireLivrePage(),
       ),
     );
 
@@ -42,11 +42,20 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
-  void _ouvrirFiche(Livre livre) {
+  void _ouvrirFiche(int index) {
+    final livre = _livres[index];
+
     Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (context) => FicheLivrePage(livre: livre),
+        builder: (context) => FicheLivrePage(
+          livre: livre,
+          onModification: (livreModifie) {
+            setState(() {
+              _livres[index] = livreModifie;
+            });
+          },
+        ),
       ),
     );
   }
@@ -72,7 +81,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
               title: Text(livre.titre),
               subtitle: Text(livre.auteur),
               trailing: Text(livre.statut),
-              onTap: () => _ouvrirFiche(livre),
+              onTap: () => _ouvrirFiche(index),
             ),
           );
         },

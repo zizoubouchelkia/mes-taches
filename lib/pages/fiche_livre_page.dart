@@ -1,11 +1,48 @@
 import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
+import 'formulaire_livre_page.dart';
 
-class FicheLivrePage extends StatelessWidget {
-  const FicheLivrePage({super.key, required this.livre});
+class FicheLivrePage extends StatefulWidget {
+  const FicheLivrePage({
+    super.key,
+    required this.livre,
+    required this.onModification,
+  });
 
   final Livre livre;
+  final ValueChanged<Livre> onModification;
+
+  @override
+  State<FicheLivrePage> createState() => _FicheLivrePageState();
+}
+
+class _FicheLivrePageState extends State<FicheLivrePage> {
+  late Livre _livre;
+
+  @override
+  void initState() {
+    super.initState();
+    _livre = widget.livre;
+  }
+
+  Future<void> _modifierLivre() async {
+    final livreModifie = await Navigator.push<Livre>(
+      context,
+      MaterialPageRoute<Livre>(
+        builder: (context) => FormulaireLivrePage(livreInitial: _livre),
+      ),
+    );
+
+    if (!mounted || livreModifie == null) {
+      return;
+    }
+
+    setState(() {
+      _livre = livreModifie;
+    });
+    widget.onModification(livreModifie);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +66,7 @@ class FicheLivrePage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             children: [
               Text(
-                livre.titre,
+                _livre.titre,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 16),
@@ -38,15 +75,24 @@ class FicheLivrePage extends StatelessWidget {
                   children: [
                     ListTile(
                       title: const Text('Auteur'),
-                      subtitle: Text(livre.auteur),
+                      subtitle: Text(_livre.auteur),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       title: const Text('Statut de lecture'),
-                      subtitle: Text(livre.statut),
+                      subtitle: Text(_livre.statut),
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _modifierLivre,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF23344B),
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('Modifier le livre'),
               ),
             ],
           ),
