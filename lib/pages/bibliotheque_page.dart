@@ -3,21 +3,43 @@ import 'package:flutter/material.dart';
 import '../models/livre.dart';
 import 'ajouter_livre_page.dart';
 
-class BibliothequePage extends StatelessWidget {
+class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
 
-  static const List<Livre> livres = [
-    Livre(
+  @override
+  State<BibliothequePage> createState() => _BibliothequePageState();
+}
+
+class _BibliothequePageState extends State<BibliothequePage> {
+  final List<Livre> _livres = [
+    const Livre(
       titre: 'Le Petit Prince',
       auteur: 'Antoine de Saint-Exupéry',
       statut: 'En cours',
     ),
-    Livre(
+    const Livre(
       titre: 'Le Fils du pauvre',
       auteur: 'Mouloud Feraoun',
       statut: 'À lire',
     ),
   ];
+
+  Future<void> _ouvrirFormulaire() async {
+    final nouveauLivre = await Navigator.push<Livre>(
+      context,
+      MaterialPageRoute<Livre>(
+        builder: (context) => const AjouterLivrePage(),
+      ),
+    );
+
+    if (!mounted || nouveauLivre == null) {
+      return;
+    }
+
+    setState(() {
+      _livres.add(nouveauLivre);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +52,9 @@ class BibliothequePage extends StatelessWidget {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-        itemCount: livres.length,
+        itemCount: _livres.length,
         itemBuilder: (context, index) {
-          final livre = livres[index];
+          final livre = _livres[index];
 
           return Card(
             child: ListTile(
@@ -49,14 +71,7 @@ class BibliothequePage extends StatelessWidget {
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Ajouter un livre'),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const AjouterLivrePage(),
-            ),
-          );
-        },
+        onPressed: _ouvrirFormulaire,
       ),
     );
   }
