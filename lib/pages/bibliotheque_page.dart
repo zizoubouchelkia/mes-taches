@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+
+import '../models/livre.dart';
 import 'ajouter_livre_page.dart';
 
 class BibliothequePage extends StatelessWidget {
   const BibliothequePage({super.key});
 
-  static const livres = [
-    {
-      'titre': 'Le Petit Prince',
-      'auteur': 'Antoine de Saint-Exupéry',
-      'statut': 'En cours',
-    },
-    {
-      'titre': 'Le Fils du pauvre',
-      'auteur': 'Mouloud Feraoun',
-      'statut': 'À lire',
-    },
+  static const List<Livre> livres = [
+    Livre(
+      titre: 'Le Petit Prince',
+      auteur: 'Antoine de Saint-Exupéry',
+      statut: 'En cours',
+    ),
+    Livre(
+      titre: 'Le Fils du pauvre',
+      auteur: 'Mouloud Feraoun',
+      statut: 'À lire',
+    ),
   ];
 
   @override
@@ -35,9 +37,9 @@ class BibliothequePage extends StatelessWidget {
           return Card(
             child: ListTile(
               leading: const Icon(Icons.menu_book),
-              title: Text(livre['titre']!),
-              subtitle: Text(livre['auteur']!),
-              trailing: Text(livre['statut']!),
+              title: Text(livre.titre),
+              subtitle: Text(livre.auteur),
+              trailing: Text(livre.statut),
             ),
           );
         },
