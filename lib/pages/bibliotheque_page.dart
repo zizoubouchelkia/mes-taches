@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
 import 'ajouter_livre_page.dart';
+import 'fiche_livre_page.dart';
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
@@ -41,6 +42,15 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
+  void _ouvrirFiche(Livre livre) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => FicheLivrePage(livre: livre),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,6 +72,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
               title: Text(livre.titre),
               subtitle: Text(livre.auteur),
               trailing: Text(livre.statut),
+              onTap: () => _ouvrirFiche(livre),
             ),
           );
         },
