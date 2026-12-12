@@ -1,30 +1,95 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:flutter_application_project/main.dart';
+import 'package:flutter_application_project/pages/bibliotheque_page.dart';
+import 'package:flutter_application_project/models/livre.dart';
+import 'package:flutter_application_project/services/stockage_livres.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('Creation du modele Livre', () {
+    const livre = Livre(
+      titre: 'Le Petit Prince',
+      auteur: 'Antoine de Saint-Exupéry',
+      statut: 'En cours',
+    );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(livre.titre, 'Le Petit Prince');
+    expect(livre.auteur, 'Antoine de Saint-Exupéry');
+    expect(livre.statut, 'En cours');
+  });
+
+  test('Conversion JSON du livre', () {
+    const livre = Livre(
+      titre: "L'Étranger",
+      auteur: 'Albert Camus',
+      statut: 'Terminé',
+    );
+
+    final resultat = Livre.fromJson(livre.toJson());
+
+    expect(resultat.titre, livre.titre);
+    expect(resultat.auteur, livre.auteur);
+    expect(resultat.statut, livre.statut);
+  });
+
+  test('Sauvegarde et chargement des livres', () async {
+    const livres = [
+      Livre(
+        titre: "L'Étranger",
+        auteur: 'Albert Camus',
+        statut: 'Terminé',
+      ),
+    ];
+
+    await StockageLivres.sauvegarder(livres);
+
+    final resultat = await StockageLivres.charger();
+
+    expect(resultat, isNotNull);
+    expect(resultat!.length, 1);
+    expect(resultat.first.titre, "L'Étranger");
+    expect(resultat.first.statut, 'Terminé');
+  });
+
+  testWidgets('Affichage de la bibliotheque', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: BibliothequePage(),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ma bibliothèque'), findsOneWidget);
+    expect(find.text('Le Petit Prince'), findsOneWidget);
+    expect(find.text('Le Fils du pauvre'), findsOneWidget);
+    expect(find.text('Ajouter un livre'), findsOneWidget);
+  });
+
+  testWidgets('Recherche par titre', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: BibliothequePage(),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byType(TextField),
+      'Petit Prince',
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Le Petit Prince'), findsOneWidget);
+    expect(find.text('Le Fils du pauvre'), findsNothing);
   });
 }
