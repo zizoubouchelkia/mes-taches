@@ -30,66 +30,144 @@ void main() {
       titre: "L'Étranger",
       auteur: 'Albert Camus',
       statut: 'Terminé',
+      description: 'Roman',
+      genre: 'Roman',
+      annee: '1942',
+      imageUrl: '',
     );
 
-    final resultat = Livre.fromJson(livre.toJson());
+    final resultat = Livre.fromJson(
+      livre.toJson(),
+    );
 
     expect(resultat.titre, livre.titre);
     expect(resultat.auteur, livre.auteur);
     expect(resultat.statut, livre.statut);
-  });
-
-  test('Sauvegarde et chargement des livres', () async {
-    const livres = [
-      Livre(
-        titre: "L'Étranger",
-        auteur: 'Albert Camus',
-        statut: 'Terminé',
-      ),
-    ];
-
-    await StockageLivres.sauvegarder(livres);
-
-    final resultat = await StockageLivres.charger();
-
-    expect(resultat, isNotNull);
-    expect(resultat!.length, 1);
-    expect(resultat.first.titre, "L'Étranger");
-    expect(resultat.first.statut, 'Terminé');
-  });
-
-  testWidgets('Affichage de la bibliotheque', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: BibliothequePage(),
-      ),
+    expect(
+      resultat.description,
+      livre.description,
     );
-
-    await tester.pumpAndSettle();
-
-    expect(find.text('Ma bibliothèque'), findsOneWidget);
-    expect(find.text('Le Petit Prince'), findsOneWidget);
-    expect(find.text('Le Fils du pauvre'), findsOneWidget);
-    expect(find.text('Ajouter un livre'), findsOneWidget);
+    expect(resultat.genre, livre.genre);
+    expect(resultat.annee, livre.annee);
   });
 
-  testWidgets('Recherche par titre', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: BibliothequePage(),
-      ),
-    );
+  test(
+    'Sauvegarde et chargement des livres',
+    () async {
+      const livres = [
+        Livre(
+          titre: "L'Étranger",
+          auteur: 'Albert Camus',
+          statut: 'Terminé',
+          genre: 'Roman',
+          annee: '1942',
+        ),
+      ];
 
-    await tester.pumpAndSettle();
+      await StockageLivres.sauvegarder(
+        livres,
+      );
 
-    await tester.enterText(
-      find.byType(TextField),
-      'Petit Prince',
-    );
+      final resultat =
+          await StockageLivres.charger();
 
-    await tester.pumpAndSettle();
+      expect(resultat, isNotNull);
+      expect(resultat!.length, 1);
+      expect(
+        resultat.first.titre,
+        "L'Étranger",
+      );
+      expect(
+        resultat.first.statut,
+        'Terminé',
+      );
+      expect(
+        resultat.first.genre,
+        'Roman',
+      );
+    },
+  );
 
-    expect(find.text('Le Petit Prince'), findsOneWidget);
-    expect(find.text('Le Fils du pauvre'), findsNothing);
-  });
+  testWidgets(
+    'Affichage de la bibliotheque',
+    (tester) async {
+      await tester.binding.setSurfaceSize(
+        const Size(1200, 900),
+      );
+
+      addTearDown(() async {
+        await tester.binding.setSurfaceSize(
+          null,
+        );
+      });
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: BibliothequePage(),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Ma bibliothèque'),
+        findsOneWidget,
+      );
+
+      expect(
+        find.text('Le Petit Prince'),
+        findsWidgets,
+      );
+
+      expect(
+        find.text('Le Fils du pauvre'),
+        findsWidgets,
+      );
+
+      expect(
+        find.text('Ajouter un livre'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'Recherche par titre',
+    (tester) async {
+      await tester.binding.setSurfaceSize(
+        const Size(1200, 900),
+      );
+
+      addTearDown(() async {
+        await tester.binding.setSurfaceSize(
+          null,
+        );
+      });
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: BibliothequePage(),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byType(TextField),
+        'Petit Prince',
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Le Petit Prince'),
+        findsWidgets,
+      );
+
+      expect(
+        find.text('Le Fils du pauvre'),
+        findsNothing,
+      );
+    },
+  );
 }

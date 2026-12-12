@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
 import '../services/stockage_livres.dart';
@@ -252,7 +252,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
     required Color couleur,
   }) {
     return Container(
-      width: 135,
+      width: 165,
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -477,7 +477,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
     final largeur =
         MediaQuery.of(context).size.width;
 
-    final mobile = largeur < 700;
+    final mobile = largeur < 1000;
 
     final recherche =
         _recherche.trim().toLowerCase();
