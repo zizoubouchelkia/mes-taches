@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/statut_livre.dart';
 import '../models/livre.dart';
 import 'a_lire_page.dart';
 import 'en_cours_page.dart';
@@ -7,6 +8,7 @@ import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
 import 'bilan_page.dart';
 import 'termines_page.dart';
+
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
@@ -210,7 +212,7 @@ class _BibliothequePageState
                           leading: const Icon(Icons.menu_book),
                           title: Text(livre.titre),
                           subtitle: Text(livre.auteur),
-                          trailing: Text(livre.statut),
+                          trailing: StatutLivre(statut: livre.statut),
                           onTap: () => _ouvrirFiche(livre),
                         ),
                       );
