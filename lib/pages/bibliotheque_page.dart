@@ -5,15 +5,18 @@ import 'a_lire_page.dart';
 import 'en_cours_page.dart';
 import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
+import 'bilan_page.dart';
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
 
   @override
-  State<BibliothequePage> createState() => _BibliothequePageState();
+  State<BibliothequePage> createState() =>
+      _BibliothequePageState();
 }
 
-class _BibliothequePageState extends State<BibliothequePage> {
+class _BibliothequePageState
+    extends State<BibliothequePage> {
   final List<Livre> _livres = [
     const Livre(
       titre: 'Le Petit Prince',
@@ -31,7 +34,8 @@ class _BibliothequePageState extends State<BibliothequePage> {
     final nouveauLivre = await Navigator.push<Livre>(
       context,
       MaterialPageRoute<Livre>(
-        builder: (context) => const FormulaireLivrePage(),
+        builder: (context) =>
+            const FormulaireLivrePage(),
       ),
     );
 
@@ -46,6 +50,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
 
   Future<void> _ouvrirFiche(Livre livre) async {
     final index = _livres.indexOf(livre);
+
     if (index == -1) {
       return;
     }
@@ -76,7 +81,9 @@ class _BibliothequePageState extends State<BibliothequePage> {
   void _ouvrirPage(Widget page) {
     Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(builder: (context) => page),
+      MaterialPageRoute<void>(
+        builder: (context) => page,
+      ),
     );
   }
 
@@ -91,23 +98,44 @@ class _BibliothequePageState extends State<BibliothequePage> {
         actions: [
           TextButton(
             onPressed: () => _ouvrirPage(
-              ALirePage(livres: _livres, ouvrirFiche: _ouvrirFiche),
+              ALirePage(
+                livres: _livres,
+                ouvrirFiche: _ouvrirFiche,
+              ),
             ),
-            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+            ),
             child: const Text('À lire'),
           ),
           TextButton(
             onPressed: () => _ouvrirPage(
-              EnCoursPage(livres: _livres, ouvrirFiche: _ouvrirFiche),
+              EnCoursPage(
+                livres: _livres,
+                ouvrirFiche: _ouvrirFiche,
+              ),
             ),
-            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+            ),
             child: const Text('En cours'),
+          ),
+          TextButton(
+            onPressed: () => _ouvrirPage(
+              BilanPage(livres: _livres),
+            ),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Bilan'),
           ),
           const SizedBox(width: 8),
         ],
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        padding: const EdgeInsets.fromLTRB(
+          16, 16, 16, 88,
+        ),
         itemCount: _livres.length,
         itemBuilder: (context, index) {
           final livre = _livres[index];
@@ -123,7 +151,8 @@ class _BibliothequePageState extends State<BibliothequePage> {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton:
+          FloatingActionButton.extended(
         backgroundColor: const Color(0xFF23344B),
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
