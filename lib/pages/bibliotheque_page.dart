@@ -31,6 +31,15 @@ class _BibliothequePageState
     ),
   ];
 
+  final _controleurRecherche = TextEditingController();
+  String _recherche = '';
+
+  @override
+  void dispose() {
+    _controleurRecherche.dispose();
+    super.dispose();
+  }
+
   Future<void> _ouvrirFormulaire() async {
     final nouveauLivre = await Navigator.push<Livre>(
       context,
@@ -90,6 +99,13 @@ class _BibliothequePageState
 
   @override
   Widget build(BuildContext context) {
+    final recherche = _recherche.trim().toLowerCase();
+
+    final livresFiltres = _livres.where((livre) {
+      return livre.titre.toLowerCase().contains(recherche) ||
+          livre.auteur.toLowerCase().contains(recherche);
+    }).toList();
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F5EE),
       appBar: AppBar(
@@ -145,24 +161,63 @@ class _BibliothequePageState
           const SizedBox(width: 8),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(
-          16, 16, 16, 88,
-        ),
-        itemCount: _livres.length,
-        itemBuilder: (context, index) {
-          final livre = _livres[index];
-
-          return Card(
-            child: ListTile(
-              leading: const Icon(Icons.menu_book),
-              title: Text(livre.titre),
-              subtitle: Text(livre.auteur),
-              trailing: Text(livre.statut),
-              onTap: () => _ouvrirFiche(livre),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              controller: _controleurRecherche,
+              decoration: InputDecoration(
+                hintText: 'Rechercher un livre ou un auteur...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _controleurRecherche.clear();
+                    setState(() {
+                      _recherche = '';
+                    });
+                  },
+                ),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onChanged: (valeur) {
+                setState(() {
+                  _recherche = valeur;
+                });
+              },
             ),
-          );
-        },
+          ),
+          Expanded(
+            child: livresFiltres.isEmpty
+                ? const Center(
+                    child: Text('Aucun livre trouvé.'),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(
+                      16, 0, 16, 88,
+                    ),
+                    itemCount: livresFiltres.length,
+                    itemBuilder: (context, index) {
+                      final livre = livresFiltres[index];
+
+                      return Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.menu_book),
+                          title: Text(livre.titre),
+                          subtitle: Text(livre.auteur),
+                          trailing: Text(livre.statut),
+                          onTap: () => _ouvrirFiche(livre),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
       ),
       floatingActionButton:
           FloatingActionButton.extended(
