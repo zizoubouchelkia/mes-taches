@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
+import '../widgets/liste_livres_par_statut.dart';
 
-class ALirePage extends StatefulWidget {
+class ALirePage extends StatelessWidget {
   const ALirePage({
     super.key,
     required this.livres,
@@ -11,36 +12,6 @@ class ALirePage extends StatefulWidget {
 
   final List<Livre> livres;
   final Future<void> Function(Livre livre) ouvrirFiche;
-
-  @override
-  State<ALirePage> createState() => _ALirePageState();
-}
-
-class _ALirePageState extends State<ALirePage> {
-  late List<Livre> _livresALire;
-
-  List<Livre> _filtrerLivres() {
-    return widget.livres.where((livre) => livre.statut == 'À lire').toList();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _livresALire = _filtrerLivres();
-  }
-
-  Future<void> _consulterLivre(Livre livre) async {
-    await widget.ouvrirFiche(livre);
-
-    if (!mounted) {
-      return;
-    }
-
-    // Le livre a pu être modifié ou supprimé depuis sa fiche.
-    setState(() {
-      _livresALire = _filtrerLivres();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,25 +28,12 @@ class _ALirePageState extends State<ALirePage> {
         backgroundColor: const Color(0xFF23344B),
         foregroundColor: Colors.white,
       ),
-      body: _livresALire.isEmpty
-          ? const Center(
-              child: Text('Aucun livre à lire pour le moment.'),
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: _livresALire.length,
-              itemBuilder: (context, index) {
-                final livre = _livresALire[index];
-
-                return Card(
-                  child: ListTile(
-                    title: Text(livre.titre),
-                    subtitle: Text(livre.auteur),
-                    onTap: () => _consulterLivre(livre),
-                  ),
-                );
-              },
-            ),
+      body: ListeLivresParStatut(
+        livres: livres,
+        statut: 'À lire',
+        messageVide: 'Aucun livre à lire pour le moment.',
+        ouvrirFiche: ouvrirFiche,
+      ),
     );
   }
 }

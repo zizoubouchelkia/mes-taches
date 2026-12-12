@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
 import 'a_lire_page.dart';
+import 'en_cours_page.dart';
 import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
 
@@ -72,15 +73,10 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
-  void _ouvrirALire() {
+  void _ouvrirPage(Widget page) {
     Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(
-        builder: (context) => ALirePage(
-          livres: _livres,
-          ouvrirFiche: _ouvrirFiche,
-        ),
-      ),
+      MaterialPageRoute<void>(builder: (context) => page),
     );
   }
 
@@ -94,9 +90,18 @@ class _BibliothequePageState extends State<BibliothequePage> {
         foregroundColor: Colors.white,
         actions: [
           TextButton(
-            onPressed: _ouvrirALire,
+            onPressed: () => _ouvrirPage(
+              ALirePage(livres: _livres, ouvrirFiche: _ouvrirFiche),
+            ),
             style: TextButton.styleFrom(foregroundColor: Colors.white),
             child: const Text('À lire'),
+          ),
+          TextButton(
+            onPressed: () => _ouvrirPage(
+              EnCoursPage(livres: _livres, ouvrirFiche: _ouvrirFiche),
+            ),
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            child: const Text('En cours'),
           ),
           const SizedBox(width: 8),
         ],
