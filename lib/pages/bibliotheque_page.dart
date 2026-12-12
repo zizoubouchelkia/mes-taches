@@ -42,12 +42,12 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
-  void _ouvrirFiche(int index) {
+  Future<void> _ouvrirFiche(int index) async {
     final livre = _livres[index];
 
-    Navigator.push<void>(
+    final livreASupprimer = await Navigator.push<Livre>(
       context,
-      MaterialPageRoute<void>(
+      MaterialPageRoute<Livre>(
         builder: (context) => FicheLivrePage(
           livre: livre,
           onModification: (livreModifie) {
@@ -58,6 +58,14 @@ class _BibliothequePageState extends State<BibliothequePage> {
         ),
       ),
     );
+
+    if (!mounted || livreASupprimer == null) {
+      return;
+    }
+
+    setState(() {
+      _livres.remove(livreASupprimer);
+    });
   }
 
   @override

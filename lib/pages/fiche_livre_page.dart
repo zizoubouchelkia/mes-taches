@@ -44,6 +44,40 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
     widget.onModification(livreModifie);
   }
 
+  Future<void> _demanderSuppression() async {
+    final confirmation = await showDialog<bool>(
+      context: context,
+      builder: (contexteDialogue) {
+        final couleurs = Theme.of(contexteDialogue).colorScheme;
+
+        return AlertDialog(
+          title: const Text('Supprimer ce livre ?'),
+          content: Text('Retirer « ${_livre.titre} » de ta bibliothèque ?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(contexteDialogue, false),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(contexteDialogue, true),
+              style: FilledButton.styleFrom(
+                backgroundColor: couleurs.error,
+                foregroundColor: couleurs.onError,
+              ),
+              child: const Text('Supprimer'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!mounted || confirmation != true) {
+      return;
+    }
+
+    Navigator.pop<Livre>(context, _livre);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -93,6 +127,14 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Modifier le livre'),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: _demanderSuppression,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
+                ),
+                child: const Text('Supprimer le livre'),
               ),
             ],
           ),
