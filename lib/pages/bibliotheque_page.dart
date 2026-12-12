@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/statut_livre.dart';
 import '../models/livre.dart';
+import '../widgets/statut_livre.dart';
 import 'a_lire_page.dart';
 import 'en_cours_page.dart';
 import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
 import 'bilan_page.dart';
 import 'termines_page.dart';
-
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
@@ -99,14 +98,61 @@ class _BibliothequePageState
     );
   }
 
+  void _naviguer(String choix) {
+    switch (choix) {
+      case 'À lire':
+        _ouvrirPage(
+          ALirePage(
+            livres: _livres,
+            ouvrirFiche: _ouvrirFiche,
+          ),
+        );
+        break;
+
+      case 'En cours':
+        _ouvrirPage(
+          EnCoursPage(
+            livres: _livres,
+            ouvrirFiche: _ouvrirFiche,
+          ),
+        );
+        break;
+
+      case 'Terminés':
+        _ouvrirPage(
+          TerminesPage(
+            livres: _livres,
+            ouvrirFiche: _ouvrirFiche,
+          ),
+        );
+        break;
+
+      case 'Bilan':
+        _ouvrirPage(
+          BilanPage(livres: _livres),
+        );
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final petitEcran =
+        MediaQuery.of(context).size.width < 650;
+
     final recherche = _recherche.trim().toLowerCase();
 
     final livresFiltres = _livres.where((livre) {
       return livre.titre.toLowerCase().contains(recherche) ||
           livre.auteur.toLowerCase().contains(recherche);
     }).toList();
+
+    const menus = [
+      'À lire',
+      'En cours',
+      'Terminés',
+      'Bilan',
+    ];
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F5EE),
@@ -115,51 +161,30 @@ class _BibliothequePageState
         backgroundColor: const Color(0xFF23344B),
         foregroundColor: Colors.white,
         actions: [
-          TextButton(
-            onPressed: () => _ouvrirPage(
-              ALirePage(
-                livres: _livres,
-                ouvrirFiche: _ouvrirFiche,
+          if (petitEcran)
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert),
+              tooltip: 'Navigation',
+              onSelected: _naviguer,
+              itemBuilder: (context) => menus
+                  .map(
+                    (menu) => PopupMenuItem<String>(
+                      value: menu,
+                      child: Text(menu),
+                    ),
+                  )
+                  .toList(),
+            )
+          else
+            ...menus.map(
+              (menu) => TextButton(
+                onPressed: () => _naviguer(menu),
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white,
+                ),
+                child: Text(menu),
               ),
             ),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('À lire'),
-          ),
-          TextButton(
-            onPressed: () => _ouvrirPage(
-              EnCoursPage(
-                livres: _livres,
-                ouvrirFiche: _ouvrirFiche,
-              ),
-            ),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('En cours'),
-          ),
-          TextButton(
-            onPressed: () => _ouvrirPage(
-              TerminesPage(
-                livres: _livres,
-                ouvrirFiche: _ouvrirFiche,
-              ),
-            ),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Terminés'),
-          ),
-          TextButton(
-            onPressed: () => _ouvrirPage(
-              BilanPage(livres: _livres),
-            ),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Bilan'),
-          ),
           const SizedBox(width: 8),
         ],
       ),
@@ -212,7 +237,9 @@ class _BibliothequePageState
                           leading: const Icon(Icons.menu_book),
                           title: Text(livre.titre),
                           subtitle: Text(livre.auteur),
-                          trailing: StatutLivre(statut: livre.statut),
+                          trailing: StatutLivre(
+                            statut: livre.statut,
+                          ),
                           onTap: () => _ouvrirFiche(livre),
                         ),
                       );
