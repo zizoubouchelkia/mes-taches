@@ -6,6 +6,7 @@ import 'en_cours_page.dart';
 import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
 import 'bilan_page.dart';
+import 'termines_page.dart';
 
 class BibliothequePage extends StatefulWidget {
   const BibliothequePage({super.key});
@@ -119,6 +120,18 @@ class _BibliothequePageState
               foregroundColor: Colors.white,
             ),
             child: const Text('En cours'),
+          ),
+          TextButton(
+            onPressed: () => _ouvrirPage(
+              TerminesPage(
+                livres: _livres,
+                ouvrirFiche: _ouvrirFiche,
+              ),
+            ),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Terminés'),
           ),
           TextButton(
             onPressed: () => _ouvrirPage(
