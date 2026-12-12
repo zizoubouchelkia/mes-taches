@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/livre.dart';
+import 'a_lire_page.dart';
 import 'fiche_livre_page.dart';
 import 'formulaire_livre_page.dart';
 
@@ -42,8 +43,11 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
-  Future<void> _ouvrirFiche(int index) async {
-    final livre = _livres[index];
+  Future<void> _ouvrirFiche(Livre livre) async {
+    final index = _livres.indexOf(livre);
+    if (index == -1) {
+      return;
+    }
 
     final livreASupprimer = await Navigator.push<Livre>(
       context,
@@ -68,6 +72,18 @@ class _BibliothequePageState extends State<BibliothequePage> {
     });
   }
 
+  void _ouvrirALire() {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => ALirePage(
+          livres: _livres,
+          ouvrirFiche: _ouvrirFiche,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,6 +92,14 @@ class _BibliothequePageState extends State<BibliothequePage> {
         title: const Text('Ma bibliothèque'),
         backgroundColor: const Color(0xFF23344B),
         foregroundColor: Colors.white,
+        actions: [
+          TextButton(
+            onPressed: _ouvrirALire,
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            child: const Text('À lire'),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
@@ -89,7 +113,7 @@ class _BibliothequePageState extends State<BibliothequePage> {
               title: Text(livre.titre),
               subtitle: Text(livre.auteur),
               trailing: Text(livre.statut),
-              onTap: () => _ouvrirFiche(index),
+              onTap: () => _ouvrirFiche(livre),
             ),
           );
         },
