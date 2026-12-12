@@ -15,7 +15,8 @@ class FicheLivrePage extends StatefulWidget {
   final ValueChanged<Livre> onModification;
 
   @override
-  State<FicheLivrePage> createState() => _FicheLivrePageState();
+  State<FicheLivrePage> createState() =>
+      _FicheLivrePageState();
 }
 
 class _FicheLivrePageState extends State<FicheLivrePage> {
@@ -82,82 +83,47 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
     Navigator.pop<Livre>(context, _livre);
   }
 
-  Widget _construireCouverture() {
-    final imageUrl = _livre.imageUrl.trim();
-
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(
-        maxWidth: 280,
-        minHeight: 380,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x14000000),
-            blurRadius: 18,
-            offset: Offset(0, 8),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: imageUrl.isNotEmpty
-          ? Image.network(
-              imageUrl,
-              height: 380,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return _couvertureParDefaut();
-              },
-            )
-          : _couvertureParDefaut(),
-    );
-  }
-
   Widget _couvertureParDefaut() {
     return Container(
-      height: 380,
-      padding: const EdgeInsets.all(24),
+      height: 260,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color(0xFF1F3552),
-            Color(0xFF415E84),
+            Color(0xFF294D76),
+            Color(0xFF3D638F),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
       ),
+      padding: const EdgeInsets.all(18),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(
-            Icons.menu_book_rounded,
-            size: 72,
+            Icons.auto_stories_rounded,
+            size: 54,
             color: Colors.white,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
           Text(
             _livre.titre,
             textAlign: TextAlign.center,
-            maxLines: 3,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 26,
+              fontSize: 21,
               fontWeight: FontWeight.bold,
-              height: 1.2,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Text(
-            _livre.auteur.isEmpty ? 'Auteur inconnu' : _livre.auteur,
+            _livre.auteur,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Color(0xFFE7EEF8),
-              fontSize: 16,
+              color: Colors.white70,
+              fontSize: 13,
             ),
           ),
         ],
@@ -165,77 +131,51 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
     );
   }
 
-  Widget _badgeInfo({
-    required IconData icon,
-    required String texte,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 10,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: const Color(0xFFE4E0D7),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 18,
-            color: const Color(0xFF1F3552),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            texte,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF2B2B2B),
-            ),
-          ),
-        ],
-      ),
+  Widget _couverture() {
+    if (_livre.imageUrl.trim().isEmpty) {
+      return _couvertureParDefaut();
+    }
+
+    return Image.network(
+      _livre.imageUrl,
+      height: 260,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) =>
+          _couvertureParDefaut(),
     );
   }
 
-  Widget _blocInfo({
+  Widget _infoCompacte({
     required IconData icon,
     required String titre,
     required String valeur,
   }) {
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x10000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFE5E0D8),
+        ),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 38,
+            height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFE9EEF5),
-              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFFEAF0F6),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
-              color: const Color(0xFF1F3552),
+              size: 20,
+              color: const Color(0xFF203A5C),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,18 +183,18 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
                 Text(
                   titre,
                   style: const TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF6E6A63),
+                    fontSize: 12,
+                    color: Color(0xFF777169),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 3),
                 Text(
                   valeur.isEmpty ? 'Non renseigné' : valeur,
                   style: const TextStyle(
-                    fontSize: 17,
-                    color: Color(0xFF2B2B2B),
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
+                    color: Color(0xFF222222),
                   ),
                 ),
               ],
@@ -267,10 +207,16 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
 
   @override
   Widget build(BuildContext context) {
+    final largeur = MediaQuery.of(context).size.width;
+    final desktop = largeur >= 780;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F3EC),
+      backgroundColor: const Color(0xFFF7F4EE),
       appBar: AppBar(
-        leadingWidth: 84,
+        toolbarHeight: 66,
+        backgroundColor: const Color(0xFF203A5C),
+        foregroundColor: Colors.white,
+        leadingWidth: 82,
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(
@@ -278,195 +224,206 @@ class _FicheLivrePageState extends State<FicheLivrePage> {
           ),
           child: const Text('Retour'),
         ),
-        title: const Text('Fiche du livre'),
-        backgroundColor: const Color(0xFF1F3552),
-        foregroundColor: Colors.white,
-      ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1100),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final grandEcran = constraints.maxWidth >= 800;
-
-                final details = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _livre.titre,
-                      style: const TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F3552),
-                        height: 1.15,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      _livre.auteur.isEmpty
-                          ? 'Auteur inconnu'
-                          : _livre.auteur,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        color: Color(0xFF5F5B55),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        StatutLivre(statut: _livre.statut),
-                        if (_livre.genre.isNotEmpty)
-                          _badgeInfo(
-                            icon: Icons.category_outlined,
-                            texte: _livre.genre,
-                          ),
-                        if (_livre.annee.isNotEmpty)
-                          _badgeInfo(
-                            icon: Icons.calendar_month_outlined,
-                            texte: _livre.annee,
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x10000000),
-                            blurRadius: 12,
-                            offset: Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Description',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F3552),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            _livre.description.isEmpty
-                                ? 'Aucune description disponible pour ce livre.'
-                                : _livre.description,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              height: 1.5,
-                              color: Color(0xFF333333),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    _blocInfo(
-                      icon: Icons.person_outline,
-                      titre: 'Auteur',
-                      valeur: _livre.auteur,
-                    ),
-                    const SizedBox(height: 14),
-                    _blocInfo(
-                      icon: Icons.category_outlined,
-                      titre: 'Genre',
-                      valeur: _livre.genre,
-                    ),
-                    const SizedBox(height: 14),
-                    _blocInfo(
-                      icon: Icons.calendar_today_outlined,
-                      titre: 'Année de publication',
-                      valeur: _livre.annee,
-                    ),
-                    const SizedBox(height: 14),
-                    _blocInfo(
-                      icon: Icons.bookmark_outline,
-                      titre: 'Statut de lecture',
-                      valeur: _livre.statut,
-                    ),
-                    const SizedBox(height: 26),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: FilledButton.icon(
-                        onPressed: _modifierLivre,
-                        icon: const Icon(Icons.edit),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(0xFF1F3552),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        label: const Text('Modifier le livre'),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: OutlinedButton.icon(
-                        onPressed: _supprimerLivre,
-                        icon: const Icon(Icons.delete_outline),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.red.shade700,
-                          side: BorderSide(
-                            color: Colors.red.shade300,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        label: const Text('Supprimer le livre'),
-                      ),
-                    ),
-                  ],
-                );
-
-                if (grandEcran) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: 280,
-                        child: _construireCouverture(),
-                      ),
-                      const SizedBox(width: 28),
-                      Expanded(child: details),
-                    ],
-                  );
-                }
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: SizedBox(
-                        width: 280,
-                        child: _construireCouverture(),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    details,
-                  ],
-                );
-              },
-            ),
+        title: const Text(
+          'Fiche du livre',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: 1050,
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: desktop
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 220,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: _couverture(),
+                        ),
+                      ),
+                      const SizedBox(width: 26),
+                      Expanded(
+                        child: _details(),
+                      ),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      SizedBox(
+                        width: 210,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: _couverture(),
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      _details(),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _details() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _livre.titre,
+          style: const TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF203A5C),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _livre.auteur,
+          style: const TextStyle(
+            fontSize: 18,
+            color: Color(0xFF6D6860),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            StatutLivre(
+              statut: _livre.statut,
+            ),
+            if (_livre.genre.isNotEmpty)
+              Chip(
+                avatar: const Icon(
+                  Icons.category_outlined,
+                  size: 16,
+                ),
+                label: Text(_livre.genre),
+              ),
+            if (_livre.annee.isNotEmpty)
+              Chip(
+                avatar: const Icon(
+                  Icons.calendar_month_outlined,
+                  size: 16,
+                ),
+                label: Text(_livre.annee),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: const Color(0xFFE5E0D8),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Description',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF203A5C),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _livre.description.isEmpty
+                    ? 'Aucune description disponible.'
+                    : _livre.description,
+                style: const TextStyle(
+                  fontSize: 15,
+                  height: 1.45,
+                  color: Color(0xFF333333),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        _infoCompacte(
+          icon: Icons.person_outline,
+          titre: 'Auteur',
+          valeur: _livre.auteur,
+        ),
+        const SizedBox(height: 10),
+        _infoCompacte(
+          icon: Icons.category_outlined,
+          titre: 'Genre',
+          valeur: _livre.genre,
+        ),
+        const SizedBox(height: 10),
+        _infoCompacte(
+          icon: Icons.calendar_today_outlined,
+          titre: 'Année de publication',
+          valeur: _livre.annee,
+        ),
+        const SizedBox(height: 10),
+        _infoCompacte(
+          icon: Icons.bookmark_outline,
+          titre: 'Statut de lecture',
+          valeur: _livre.statut,
+        ),
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: 48,
+                child: FilledButton.icon(
+                  onPressed: _modifierLivre,
+                  icon: const Icon(Icons.edit),
+                  style: FilledButton.styleFrom(
+                    backgroundColor:
+                        const Color(0xFF203A5C),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  label: const Text('Modifier'),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: SizedBox(
+                height: 48,
+                child: OutlinedButton.icon(
+                  onPressed: _supprimerLivre,
+                  icon: const Icon(Icons.delete_outline),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red.shade700,
+                    side: BorderSide(
+                      color: Colors.red.shade300,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  label: const Text('Supprimer'),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
